@@ -186,7 +186,7 @@ header > * {
 .title {
   position: absolute;
   left: var(--pad);
-  bottom: calc(var(--pad) * 2.4);
+  bottom: calc(var(--pad) * 4);
   font-size: clamp(3.2rem, 12.5vw, 15rem);
   line-height: 0.9;
   font-weight: 500;
