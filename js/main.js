@@ -4,7 +4,7 @@ gsap.registerPlugin(ScrollTrigger);
 const R = "https://is.stanfield.work/img/";
 const P = [
   {
-    t: "Aurora",
+    t: "AI LLM Project",
     c: "Web / Motion",
     img: "1440x1560.svg",
     img2: "1440x1560.svg",
@@ -13,7 +13,7 @@ const P = [
     cr: "Design, Development",
   },
   {
-    t: "Lumen",
+    t: "Website Project",
     c: "Identity / Web",
     img: "1440x1560.svg",
     img2: "1440x1560.svg",
@@ -22,7 +22,7 @@ const P = [
     cr: "Design, Motion, Dev",
   },
   {
-    t: "Halcyon",
+    t: "Website Project",
     c: "Web / Editorial",
     img: "1440x1560.svg",
     img2: "1440x1560.svg",
@@ -31,7 +31,7 @@ const P = [
     cr: "Art Direction, Dev",
   },
   {
-    t: "Meridian",
+    t: "Website Project",
     c: "Web / 3D",
     img: "1440x1560.svg",
     img2: "1440x1560.svg",
@@ -40,7 +40,7 @@ const P = [
     cr: "Design, 3D, Dev",
   },
   {
-    t: "Obsidian",
+    t: "Website Project",
     c: "Photo / Film",
     img: "1440x1560.svg",
     img2: "1440x1560.svg",
@@ -49,7 +49,7 @@ const P = [
     cr: "Design, Dev",
   },
   {
-    t: "Solstice",
+    t: "Website Project",
     c: "Product / Web",
     img: "1440x1560.svg",
     img2: "1440x1560.svg",
