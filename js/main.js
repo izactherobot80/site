@@ -1,0 +1,653 @@
+gsap.registerPlugin(ScrollTrigger);
+
+/* ---------- Data (placeholder copy + images from the reference site) ---------- */
+const R = "https://r2-folio.thomasmonavon.com/studio/";
+const P = [
+  {
+    t: "Aurora",
+    c: "Web / Motion",
+    img: "gregory-lalle.jpg",
+    s: "A placeholder case study about a portfolio built on bold layouts and attentive, tactile motion.",
+    cr: "Design, Development",
+  },
+  {
+    t: "Lumen",
+    c: "Identity / Web",
+    img: "thibaud-fellay.jpg",
+    s: "A placeholder case study exploring an immersive, player-style interface for showcasing film work.",
+    cr: "Design, Motion, Dev",
+  },
+  {
+    t: "Halcyon",
+    c: "Web / Editorial",
+    img: "angus-emmerson.jpg",
+    s: "A placeholder case study for a clean, confident showcase of video work with minimal navigation.",
+    cr: "Art Direction, Dev",
+  },
+  {
+    t: "Meridian",
+    c: "Web / 3D",
+    img: "makepill.jpg",
+    s: "A placeholder case study for an agency redesign driven by custom assets and playful 3D shapes.",
+    cr: "Design, 3D, Dev",
+  },
+  {
+    t: "Obsidian",
+    c: "Photo / Film",
+    img: "theud.png",
+    s: "A placeholder case study where navigation is framed like a camera lens, evoking film stock.",
+    cr: "Design, Dev",
+  },
+  {
+    t: "Solstice",
+    c: "Product / Web",
+    img: "lychee.jpg",
+    s: "A placeholder case study that highlights product features and a smooth subscription flow.",
+    cr: "Design, Product, Dev",
+  },
+];
+const N = P.length,
+  pad2 = (n) => String(n).padStart(2, "0");
+const $ = (s) => document.querySelector(s);
+const stage = $("#stage");
+
+/* ---------- Build slides ---------- */
+const slides = P.map((p, i) => {
+  const el = document.createElement("section");
+  el.className = "slide";
+  const chars = [...p.t].map((ch) => `<span class="ch">${ch}</span>`).join("");
+  el.innerHTML = `<div class="media"><img src="${R + p.img}" alt="${p.t}" onerror="this.remove()"></div>
+    <h2 class="title" data-cursor="View"><span class="w">${chars}</span></h2>
+    <div class="meta"><span class="m"><span>${p.c}</span></span></div>
+    <div class="num"><span>${pad2(i + 1)} / ${pad2(N)}</span></div>
+    <div class="ref"><div class="ref-in" data-cursor="View"><div class="ref-img"><img src="${R + p.img}" alt="" onerror="this.remove()"></div>
+      <div class="ref-cap"><b>Ref. ${pad2(i + 1)}</b><span>${p.t}</span></div></div></div>`;
+  stage.insertBefore(el, $("#counter"));
+  return el;
+});
+$("#counter").innerHTML = P.map(() => "<i></i>").join("");
+const ticks = [...document.querySelectorAll("#counter i")];
+const q = (el, s) => el.querySelectorAll(s);
+$("#track").style.height = N * 100 + "vh";
+
+/* ---------- Lenis (main) + GSAP ticker ---------- */
+const lenis = new Lenis({
+  lerp: 0.085,
+  wheelMultiplier: 0.9,
+  smoothWheel: true,
+});
+lenis.on("scroll", ScrollTrigger.update);
+gsap.ticker.add((t) => lenis.raf(t * 1000));
+gsap.ticker.lagSmoothing(0);
+lenis.stop();
+window.scrollTo(0, 0);
+
+/* ---------- Loader ---------- */
+const imgs = P.map(
+  (p) =>
+    new Promise((r) => {
+      const i = new Image();
+      i.onload = i.onerror = r;
+      i.src = R + p.img;
+    }),
+);
+const prog = { v: 0 };
+let loaded = 0;
+imgs.forEach((p) =>
+  p.then(() => {
+    loaded++;
+    gsap.to(prog, {
+      v: (loaded / N) * 100,
+      duration: 0.8,
+      ease: "power2.out",
+      overwrite: true,
+      onUpdate: paint,
+    });
+  }),
+);
+function paint() {
+  $("#pct").textContent = pad2(Math.round(prog.v)) + "%";
+  gsap.set(".loader .bar", { scaleX: prog.v / 100 });
+}
+Promise.race([Promise.all(imgs), new Promise((r) => setTimeout(r, 6000))]).then(
+  () => {
+    gsap.to(prog, {
+      v: 100,
+      duration: 0.6,
+      ease: "power2.out",
+      onUpdate: paint,
+      onComplete: intro,
+    });
+  },
+);
+
+/* ---------- Intro (hero) ---------- */
+function intro() {
+  const s0 = slides[0];
+  gsap.set("header,.resume", { autoAlpha: 0 });
+  gsap.set(".h-title .ln>span", { yPercent: 115 });
+  gsap.set(".h-row>*", { y: 30, autoAlpha: 0 });
+  gsap.set(q(s0, ".ch"), { yPercent: 115 });
+  gsap.set([...q(s0, ".meta .m span"), ...q(s0, ".num span")], {
+    yPercent: 115,
+  });
+  gsap.set(q(s0, ".ref"), { autoAlpha: 0 });
+  gsap.set("#stage .counter,#stage .cta,#stage .hint", { autoAlpha: 0 });
+  const hv = $("#hv");
+  hv && hv.play && hv.play().catch(() => {});
+  gsap
+    .timeline()
+    .to("#loader", {
+      clipPath: "inset(0 0 100% 0)",
+      duration: 1.1,
+      ease: "expo.inOut",
+    })
+    .fromTo(
+      "#hv",
+      { scale: 1.35 },
+      { scale: 1, duration: 2.2, ease: "expo.out" },
+      "<.1",
+    )
+    .to(
+      ".h-title .ln>span",
+      { yPercent: 0, duration: 1.3, stagger: 0.12, ease: "expo.out" },
+      "<.4",
+    )
+    .to(
+      ".h-row>*",
+      { y: 0, autoAlpha: 1, duration: 1, stagger: 0.1, ease: "expo.out" },
+      "<.5",
+    )
+    .to("header,.resume", { autoAlpha: 1, duration: 0.8 }, "<")
+    .add(() => {
+      lenis.start();
+      build();
+    }, 1.3);
+}
+
+/* ---------- Scroll-driven: hero parallax, slide entrance, transitions ---------- */
+let cur = 0;
+function build() {
+  const H = {
+    trigger: "#hero",
+    start: "top top",
+    end: "bottom top",
+    scrub: true,
+  };
+  gsap.to(".h-media", { yPercent: 12, ease: "none", scrollTrigger: H });
+  gsap.to(".h-title", {
+    yPercent: -18,
+    opacity: 0.15,
+    ease: "none",
+    scrollTrigger: H,
+  });
+  gsap.to(".h-row", {
+    opacity: 0,
+    ease: "none",
+    scrollTrigger: { ...H, start: "15% top" },
+  });
+
+  // first slide enters when the project section reaches the viewport
+  ScrollTrigger.create({
+    trigger: "#track",
+    start: "top 65%",
+    once: true,
+    onEnter: () => {
+      const s0 = slides[0];
+      gsap
+        .timeline()
+        .to(q(s0, ".ch"), {
+          yPercent: 0,
+          duration: 1.2,
+          stagger: 0.05,
+          ease: "expo.out",
+        })
+        .to(
+          [...q(s0, ".meta .m span"), ...q(s0, ".num span")],
+          { yPercent: 0, duration: 1, ease: "expo.out" },
+          "<.2",
+        )
+        .fromTo(
+          q(s0, ".ref"),
+          { yPercent: 15, autoAlpha: 0 },
+          { yPercent: 0, autoAlpha: 1, duration: 1.2, ease: "expo.out" },
+          "<",
+        )
+        .to(
+          "#stage .counter,#stage .cta,#stage .hint",
+          { autoAlpha: 1, duration: 0.8, stagger: 0.1 },
+          "<.2",
+        );
+      ticks[0].classList.add("on");
+    },
+  });
+
+  const tl = gsap.timeline({
+    defaults: { ease: "none" },
+    scrollTrigger: {
+      trigger: "#track",
+      start: "top top",
+      end: "bottom bottom",
+      scrub: 0.5,
+      snap: {
+        snapTo: 1 / (N - 1),
+        duration: { min: 0.35, max: 0.9 },
+        ease: "power3.inOut",
+        delay: 0.02,
+      },
+      onUpdate: (self) => {
+        const i = Math.round(self.progress * (N - 1));
+        if (i !== cur) {
+          cur = i;
+          ticks.forEach((t, k) => t.classList.toggle("on", k <= i));
+        }
+      },
+    },
+  });
+  const X = { immediateRender: false };
+  for (let i = 1; i < N; i++) {
+    const a = slides[i - 1],
+      b = slides[i],
+      at = i - 1,
+      E = "power2.inOut";
+    tl.fromTo(
+      b,
+      { clipPath: "inset(100% 0% 0% 0%)" },
+      { clipPath: "inset(0% 0% 0% 0%)", duration: 1, ease: E },
+      at,
+    )
+      .fromTo(
+        q(b, ".media img"),
+        { scale: 1.35, yPercent: 8 },
+        { scale: 1, yPercent: 0, duration: 1, ease: E },
+        at,
+      )
+      .to(
+        q(a, ".media img"),
+        { yPercent: -10, scale: 1.05, duration: 1, ease: E },
+        at,
+      )
+      .fromTo(
+        q(a, ".ch"),
+        { yPercent: 0 },
+        {
+          yPercent: -115,
+          stagger: 0.03,
+          duration: 0.45,
+          ease: "power2.in",
+          ...X,
+        },
+        at,
+      )
+      .fromTo(
+        q(a, ".meta .m span,.num span"),
+        { yPercent: 0 },
+        { yPercent: -115, duration: 0.4, ease: "power2.in", ...X },
+        at,
+      )
+      .fromTo(
+        q(a, ".ref"),
+        { yPercent: 0, autoAlpha: 1 },
+        {
+          yPercent: -20,
+          autoAlpha: 0,
+          duration: 0.4,
+          ease: "power2.in",
+          ...X,
+        },
+        at,
+      )
+      .fromTo(
+        q(b, ".ch"),
+        { yPercent: 115 },
+        { yPercent: 0, stagger: 0.04, duration: 0.5, ease: "power2.out" },
+        at + 0.5,
+      )
+      .fromTo(
+        q(b, ".meta .m span,.num span"),
+        { yPercent: 115 },
+        { yPercent: 0, duration: 0.45, ease: "power2.out" },
+        at + 0.55,
+      )
+      .fromTo(
+        q(b, ".ref"),
+        { yPercent: 25, autoAlpha: 0 },
+        { yPercent: 0, autoAlpha: 1, duration: 0.5, ease: "power2.out" },
+        at + 0.5,
+      );
+  }
+  ScrollTrigger.refresh();
+}
+
+/* ---------- Panel (case study / info) with its own Lenis ---------- */
+const panel = $("#panel"),
+  inner = $("#inner"),
+  crumbs = $("#crumbs"),
+  closeBtn = $("#close"),
+  ppct = $("#ppct");
+let plenis = null,
+  isOpen = false,
+  wheelAcc = 0;
+
+function openPanel(html, crumbHTML) {
+  if (isOpen) return;
+  isOpen = true;
+  inner.innerHTML = html;
+  crumbs.innerHTML = crumbHTML;
+  lenis.stop();
+  gsap.set(panel, { visibility: "visible" });
+  panel.scrollTop = 0;
+  plenis = new Lenis({ wrapper: panel, content: inner, lerp: 0.09 });
+  plenis.on("scroll", (e) => {
+    ScrollTrigger.update();
+    ppct.textContent =
+      pad2(Math.round(Math.min(1, e.progress || 0) * 100)) + "%";
+  });
+  const tick = (t) => plenis && plenis.raf(t * 1000);
+  panel._tick = tick;
+  gsap.ticker.add(tick);
+  [crumbs, closeBtn, ppct].forEach((e) => e.classList.add("on"));
+  gsap
+    .timeline()
+    .to(panel, {
+      clipPath: "inset(0% 0 0 0)",
+      duration: 1.1,
+      ease: "expo.inOut",
+    })
+    .from(
+      panel.querySelectorAll(".p-hero h2"),
+      { yPercent: 100, opacity: 0, duration: 1.1, ease: "expo.out" },
+      "-=.4",
+    )
+    .from(
+      panel.querySelectorAll(".p-hero img"),
+      { scale: 1.3, duration: 1.8, ease: "expo.out" },
+      "<",
+    );
+  // parallax + reveals inside the panel
+  panel.querySelectorAll(".p-hero img").forEach((im) =>
+    gsap.to(im, {
+      yPercent: 12,
+      ease: "none",
+      scrollTrigger: {
+        scroller: panel,
+        trigger: im.parentNode,
+        start: "top top",
+        end: "bottom top",
+        scrub: true,
+      },
+    }),
+  );
+  panel
+    .querySelectorAll(".p-body .lbl,.p-body .txt,.p-shots .s,.p-end>*")
+    .forEach((el) =>
+      gsap.from(el, {
+        y: 60,
+        opacity: 0,
+        duration: 1,
+        ease: "expo.out",
+        scrollTrigger: { scroller: panel, trigger: el, start: "top 90%" },
+      }),
+    );
+  panel.querySelectorAll(".p-shots img").forEach((im) =>
+    gsap.fromTo(
+      im,
+      { scale: 1.25 },
+      {
+        scale: 1,
+        ease: "none",
+        scrollTrigger: {
+          scroller: panel,
+          trigger: im.parentNode,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
+        },
+      },
+    ),
+  );
+  ScrollTrigger.refresh();
+  wheelAcc = 0;
+  panel.addEventListener("wheel", onPanelWheel, { passive: true });
+}
+function onPanelWheel(e) {
+  if (!plenis) return;
+  const atTop = panel.scrollTop <= 2,
+    atEnd = panel.scrollTop >= panel.scrollHeight - panel.clientHeight - 2;
+  if ((atTop && e.deltaY < 0) || (atEnd && e.deltaY > 0)) {
+    wheelAcc += Math.abs(e.deltaY);
+    if (wheelAcc > 260) closePanel();
+  } else wheelAcc = 0;
+}
+function closePanel() {
+  if (!isOpen) return;
+  isOpen = false;
+  panel.removeEventListener("wheel", onPanelWheel);
+  [crumbs, closeBtn, ppct].forEach((e) => e.classList.remove("on"));
+  gsap.to(panel, {
+    clipPath: "inset(100% 0 0 0)",
+    duration: 0.9,
+    ease: "expo.inOut",
+    onComplete: () => {
+      gsap.set(panel, { visibility: "hidden" });
+      ScrollTrigger.getAll()
+        .filter((s) => s.scroller === panel)
+        .forEach((s) => s.kill());
+      gsap.ticker.remove(panel._tick);
+      plenis && plenis.destroy();
+      plenis = null;
+      inner.innerHTML = "";
+      lenis.start();
+      ScrollTrigger.refresh();
+    },
+  });
+}
+
+function caseHTML(p, i) {
+  const src = R + p.img;
+  return `<div class="p-hero"><img src="${src}" alt="" onerror="this.remove()"><h2>${p.t}</h2></div>
+  <div class="p-body">
+    <div class="row"><div class="lbl">Summary</div><div class="txt">${p.s}</div></div>
+    <div class="row"><div class="lbl">Category</div><div class="txt sm">${p.c}</div></div>
+    <div class="row"><div class="lbl">Credits</div><div class="txt sm">${p.cr}</div></div>
+  </div>
+  <div class="p-shots"><div class="s"><img src="${src}" alt="" onerror="this.remove()"></div><div class="s"><img src="${src}" alt="" style="object-position:20% 50%" onerror="this.remove()"></div></div>
+  <div class="p-end"><a class="cta" href="#" onclick="return false">Visit site
+    <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12 12 2M4 2h8v8"/></svg></a>
+    <small>Scroll down to close</small></div>`;
+}
+
+function openCase(i) {
+  const p = P[i];
+  openPanel(
+    caseHTML(p, i),
+    `<a href="#" data-close>index</a><span>/</span><span>${p.t}</span>`,
+  );
+}
+$("#open").addEventListener("click", (e) => {
+  e.preventDefault();
+  openCase(cur);
+});
+stage.addEventListener("click", (e) => {
+  if (e.target.closest(".title,.ref-in"))
+    openCase(slides.indexOf(e.target.closest(".slide")));
+});
+$("#infoBtn").addEventListener("click", () =>
+  openPanel(
+    `<div class="p-hero" style="height:70vh"><h2>Info</h2></div>
+   <div class="p-body">
+    <div class="row"><div class="lbl">About</div><div class="txt">An independent studio crafting original web experiences through motion, creative layouts and minimalism.</div></div>
+    <div class="row"><div class="lbl">Services</div><div class="txt sm">Art direction · Interaction design · Creative development</div></div>
+    <div class="row"><div class="lbl">Contact</div><div class="txt sm">hello@studio.example</div></div>
+   </div>
+   <div class="p-end"><small>Scroll down to close</small></div>`,
+    `<a href="#" data-close>index</a><span>/</span><span>Info</span>`,
+  ),
+);
+closeBtn.addEventListener("click", closePanel);
+crumbs.addEventListener("click", (e) => {
+  if (e.target.closest("[data-close]")) {
+    e.preventDefault();
+    closePanel();
+  }
+});
+$("#logo").addEventListener("click", (e) => {
+  e.preventDefault();
+  if (isOpen) closePanel();
+  else lenis.scrollTo(0, { duration: 1.6 });
+});
+addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closePanel();
+});
+/* ---------- SVG displacement filters (distortion) ---------- */
+const NS = "http://www.w3.org/2000/svg";
+function mkFilter(id, freq) {
+  const fl = document.createElementNS(NS, "filter");
+  fl.setAttribute("id", id);
+  fl.setAttribute("color-interpolation-filters", "sRGB");
+  const t = document.createElementNS(NS, "feTurbulence");
+  t.setAttribute("type", "fractalNoise");
+  t.setAttribute("baseFrequency", freq);
+  t.setAttribute("numOctaves", "2");
+  t.setAttribute("result", "n");
+  const d = document.createElementNS(NS, "feDisplacementMap");
+  d.setAttribute("in", "SourceGraphic");
+  d.setAttribute("in2", "n");
+  d.setAttribute("scale", "0");
+  d.setAttribute("xChannelSelector", "R");
+  d.setAttribute("yChannelSelector", "G");
+  fl.append(t, d);
+  $("#defs").append(fl);
+  return { t, d };
+}
+
+/* ---------- Custom cursor + hover distortion (fine pointers only) ---------- */
+const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+if (fine) {
+  document.documentElement.classList.add("fine");
+  const ring = $("#cur"),
+    dot = $("#dot");
+  let shown = false;
+  gsap.set([ring, dot], {
+    xPercent: -50,
+    yPercent: -50,
+    x: innerWidth / 2,
+    y: innerHeight / 2,
+  });
+  const rx = gsap.quickTo(ring, "x", { duration: 0.55, ease: "power3" }),
+    ry = gsap.quickTo(ring, "y", { duration: 0.55, ease: "power3" });
+  const dx = gsap.quickTo(dot, "x", { duration: 0.1 }),
+    dy = gsap.quickTo(dot, "y", { duration: 0.1 });
+  addEventListener("pointermove", (e) => {
+    rx(e.clientX);
+    ry(e.clientY);
+    dx(e.clientX);
+    dy(e.clientY);
+    if (!shown) {
+      shown = true;
+      gsap.to([ring, dot], { opacity: 1, duration: 0.3 });
+    }
+  });
+  document.documentElement.addEventListener("pointerleave", () => {
+    shown = false;
+    gsap.to([ring, dot], { opacity: 0, duration: 0.3 });
+  });
+  let mode = "";
+  document.addEventListener("pointerover", (e) => {
+    const t = e.target.closest("[data-cursor],a,button");
+    const m = !t ? "" : t.dataset.cursor ? "view" : "link",
+      lab = (t && t.dataset.cursor) || "";
+    if (m === mode && ring.textContent === lab) return;
+    mode = m;
+    ring.className = "cur" + (m ? " " + m : "");
+    ring.textContent = lab;
+    const size =
+      m === "view" ? (lab.length > 5 ? 96 : 84) : m === "link" ? 52 : 18;
+    gsap.to(ring, {
+      width: size,
+      height: size,
+      duration: 0.6,
+      ease: "expo.out",
+    });
+    gsap.to(dot, { scale: m ? 0 : 1, duration: 0.3 });
+  });
+
+  // reference thumbnails: liquid ripple on hover
+  slides.forEach((sl, i) => {
+    const img = sl.querySelector(".ref-img img"),
+      wrap = sl.querySelector(".ref-in");
+    if (!img || !wrap) return;
+    const f = mkFilter("fR" + i, "0.01 0.02"),
+      v = { s: 0 };
+    let tw;
+    const apply = () => {
+      f.d.setAttribute("scale", v.s.toFixed(1));
+      f.t.setAttribute(
+        "baseFrequency",
+        `${(0.008 + v.s * 0.0004).toFixed(4)} ${(0.016 + v.s * 0.0006).toFixed(4)}`,
+      );
+    };
+    wrap.addEventListener("pointerenter", () => {
+      tw && tw.kill();
+      img.style.filter = `url(#fR${i})`;
+      tw = gsap
+        .timeline({ onUpdate: apply })
+        .to(v, { s: 70, duration: 0.35, ease: "power2.out" })
+        .to(v, { s: 14, duration: 1.1, ease: "power3.out" });
+    });
+    wrap.addEventListener("pointerleave", () => {
+      tw && tw.kill();
+      tw = gsap.to(v, {
+        s: 0,
+        duration: 0.9,
+        ease: "power3.out",
+        onUpdate: apply,
+        onComplete: () => {
+          img.style.filter = "";
+        },
+      });
+    });
+    // subtle mouse parallax on the card
+    const qx = gsap.quickTo(wrap, "x", { duration: 0.9, ease: "power3" }),
+      qy = gsap.quickTo(wrap, "y", { duration: 0.9, ease: "power3" });
+    addEventListener("pointermove", (e) => {
+      qx((e.clientX / innerWidth - 0.5) * -26);
+      qy((e.clientY / innerHeight - 0.5) * -26);
+    });
+  });
+
+  // fullscreen project image: distortion driven by pointer speed
+  const mf = mkFilter("fMain", "0.005 0.011");
+  let tgt = 0,
+    val = 0,
+    last = null,
+    px = 0,
+    py = 0;
+  addEventListener("pointermove", (e) => {
+    tgt = Math.min(tgt + Math.hypot(e.clientX - px, e.clientY - py) * 0.5, 38);
+    px = e.clientX;
+    py = e.clientY;
+  });
+  gsap.ticker.add(() => {
+    tgt *= 0.92;
+    val += (tgt - val) * 0.14;
+    const r = $("#track").getBoundingClientRect();
+    const on =
+      !isOpen && r.top < innerHeight * 0.4 && r.bottom > innerHeight * 0.6;
+    const el = on ? slides[cur].querySelector(".media img") : null;
+    if (last && last !== el) {
+      last.style.filter = "";
+      last = null;
+    }
+    if (el && val > 1) {
+      el.style.filter = "url(#fMain)";
+      mf.d.setAttribute("scale", val.toFixed(1));
+      last = el;
+    } else if (last) {
+      last.style.filter = "";
+      last = null;
+    }
+  });
+}
+
+addEventListener("resize", () => ScrollTrigger.refresh());
