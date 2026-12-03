@@ -7,6 +7,8 @@ const P = [
     t: "Aurora",
     c: "Web / Motion",
     img: "1440x1560.svg",
+    img2: "1440x1560.svg",
+    img3: "1440x1560.svg",
     s: "A placeholder case study about a portfolio built on bold layouts and attentive, tactile motion.",
     cr: "Design, Development",
   },
@@ -14,6 +16,8 @@ const P = [
     t: "Lumen",
     c: "Identity / Web",
     img: "1440x1560.svg",
+    img2: "1440x1560.svg",
+    img3: "1440x1560.svg",
     s: "A placeholder case study exploring an immersive, player-style interface for showcasing film work.",
     cr: "Design, Motion, Dev",
   },
@@ -21,6 +25,8 @@ const P = [
     t: "Halcyon",
     c: "Web / Editorial",
     img: "1440x1560.svg",
+    img2: "1440x1560.svg",
+    img3: "1440x1560.svg",
     s: "A placeholder case study for a clean, confident showcase of video work with minimal navigation.",
     cr: "Art Direction, Dev",
   },
@@ -28,6 +34,8 @@ const P = [
     t: "Meridian",
     c: "Web / 3D",
     img: "1440x1560.svg",
+    img2: "1440x1560.svg",
+    img3: "1440x1560.svg",
     s: "A placeholder case study for an agency redesign driven by custom assets and playful 3D shapes.",
     cr: "Design, 3D, Dev",
   },
@@ -35,6 +43,8 @@ const P = [
     t: "Obsidian",
     c: "Photo / Film",
     img: "1440x1560.svg",
+    img2: "1440x1560.svg",
+    img3: "1440x1560.svg",
     s: "A placeholder case study where navigation is framed like a camera lens, evoking film stock.",
     cr: "Design, Dev",
   },
@@ -42,6 +52,8 @@ const P = [
     t: "Solstice",
     c: "Product / Web",
     img: "1440x1560.svg",
+    img2: "1440x1560.svg",
+    img3: "1440x1560.svg",
     s: "A placeholder case study that highlights product features and a smooth subscription flow.",
     cr: "Design, Product, Dev",
   },
@@ -444,14 +456,16 @@ function closePanel() {
 }
 
 function caseHTML(p, i) {
-  const src = R + p.img;
-  return `<div class="p-hero"><img src="${src}" alt="" onerror="this.remove()"><h2>${p.t}</h2></div>
+  const mainImage = R + p.img;
+  const supportImage1 = R + p.img2;
+  const supportImage2 = R + p.img3;
+  return `<div class="p-hero"><img src="${mainImage}" alt="" onerror="this.remove()"><h2>${p.t}</h2></div>
   <div class="p-body">
     <div class="row"><div class="lbl">Summary</div><div class="txt">${p.s}</div></div>
     <div class="row"><div class="lbl">Category</div><div class="txt sm">${p.c}</div></div>
     <div class="row"><div class="lbl">Credits</div><div class="txt sm">${p.cr}</div></div>
   </div>
-  <div class="p-shots"><div class="s"><img src="${src}" alt="" onerror="this.remove()"></div><div class="s"><img src="${src}" alt="" style="object-position:20% 50%" onerror="this.remove()"></div></div>
+  <div class="p-shots"><div class="s"><img src="${supportImage1}" alt="" onerror="this.remove()"></div><div class="s"><img src="${supportImage2}" alt="" style="object-position:20% 50%" onerror="this.remove()"></div></div>
   <div class="p-end"><a class="cta" href="#" onclick="return false">Visit site
     <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12 12 2M4 2h8v8"/></svg></a>
     <small>Scroll down to close</small></div>`;
