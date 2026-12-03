@@ -1,47 +1,47 @@
 gsap.registerPlugin(ScrollTrigger);
 
 /* ---------- Data (placeholder copy + images from the reference site) ---------- */
-const R = "https://r2-folio.thomasmonavon.com/studio/";
+const R = "https://is.stanfield.work/img/";
 const P = [
   {
     t: "Aurora",
     c: "Web / Motion",
-    img: "gregory-lalle.jpg",
+    img: "1440x1560.svg",
     s: "A placeholder case study about a portfolio built on bold layouts and attentive, tactile motion.",
     cr: "Design, Development",
   },
   {
     t: "Lumen",
     c: "Identity / Web",
-    img: "thibaud-fellay.jpg",
+    img: "1440x1560.svg",
     s: "A placeholder case study exploring an immersive, player-style interface for showcasing film work.",
     cr: "Design, Motion, Dev",
   },
   {
     t: "Halcyon",
     c: "Web / Editorial",
-    img: "angus-emmerson.jpg",
+    img: "1440x1560.svg",
     s: "A placeholder case study for a clean, confident showcase of video work with minimal navigation.",
     cr: "Art Direction, Dev",
   },
   {
     t: "Meridian",
     c: "Web / 3D",
-    img: "makepill.jpg",
+    img: "1440x1560.svg",
     s: "A placeholder case study for an agency redesign driven by custom assets and playful 3D shapes.",
     cr: "Design, 3D, Dev",
   },
   {
     t: "Obsidian",
     c: "Photo / Film",
-    img: "theud.png",
+    img: "1440x1560.svg",
     s: "A placeholder case study where navigation is framed like a camera lens, evoking film stock.",
     cr: "Design, Dev",
   },
   {
     t: "Solstice",
     c: "Product / Web",
-    img: "lychee.jpg",
+    img: "1440x1560.svg",
     s: "A placeholder case study that highlights product features and a smooth subscription flow.",
     cr: "Design, Product, Dev",
   },
