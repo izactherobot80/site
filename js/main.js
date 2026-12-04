@@ -11,15 +11,44 @@ const P = [
     img3: "1440x1560.svg",
     s: "A placeholder case study about a portfolio built on bold layouts and attentive, tactile motion.",
     cr: "Design, Development",
+    url: "https://example.com", // "Visit site" button target (omit to hide the button)
+    stack: ["HTML", "CSS", "JavaScript", "GSAP", "Lenis"], // tech stack chips
   },
   {
-    t: "WEBSITE",
-    c: "Identity / Web",
-    img: "1440x1560.svg",
-    img2: "1440x1560.svg",
-    img3: "1440x1560.svg",
-    s: "A placeholder case study exploring an immersive, player-style interface for showcasing film work.",
-    cr: "Design, Motion, Dev",
+    t: "UPGRADES",
+    c: "Project Lead / Web",
+    img: "upgrades1.jpg",
+    img2: "upgrades2.jpg",
+    img3: "upgrades3.jpg",
+    s: "Aircraft owners and operators needed a clearer way to browse aftermarket avionics, connectivity, engine, and airframe upgrades by aircraft series and request quotes. The build required aligning multiple internal product and marketing teams around one scalable content model without letting competing feedback stall delivery.",
+    cr: "Web Project Lead, Front-end Developer, Sitecore Developer & Content Migration",
+    url: "https://upgrades.txtav.com",
+    stack: [
+      "Sitecore",
+      "HTML",
+      "CSS",
+      "JS",
+      "Marketo",
+      "OneTrust",
+      "GA4",
+      "GTM",
+      ".NET",
+      "React",
+    ],
+    body: `
+    ## What I Owned & Built
+
+    - **Discovery & Planning:** Ran stakeholder discovery, consolidated feedback into a single backlog, and wrote user stories to lock scope early.
+    - **Architecture & Wireframes:** Organized upgrade data by aircraft model and category, creating functional wireframes that handed off cleanly to visual design.
+    - **CMS & Development:** Built reusable Sitecore SXA templates and renderings, wired up frontend presentation and inquiry workflows, and authored launch content directly in the CMS.
+    - **Launch & Hypercare:** Led pre-launch QA and cutover, then managed post-launch hypercare to resolve early friction and establish clean authoring patterns.
+
+    ## Key Outcomes
+
+    - **End-to-End Ownership:** Took the initiative from initial stakeholder alignment through CMS build, content entry, and live hypercare.
+    - **Scalable Publishing:** Structured modular Sitecore components so new aircraft upgrades and regional offerings can be added consistently.
+    - **Clearer Conversion Paths:** Simplified how operators evaluate OEM upgrade value and submit tailored inquiry requests.
+    `,
   },
   {
     t: "WEBSITE",
@@ -29,6 +58,8 @@ const P = [
     img3: "1440x1560.svg",
     s: "A placeholder case study for a clean, confident showcase of video work with minimal navigation.",
     cr: "Art Direction, Dev",
+    url: "https://example.com", // "Visit site" button target (omit to hide the button)
+    stack: ["HTML", "CSS", "JavaScript", "GSAP", "Lenis"], // tech stack chips
   },
   {
     t: "WEBSITE",
@@ -38,6 +69,8 @@ const P = [
     img3: "1440x1560.svg",
     s: "A placeholder case study for an agency redesign driven by custom assets and playful 3D shapes.",
     cr: "Design, 3D, Dev",
+    url: "https://example.com", // "Visit site" button target (omit to hide the button)
+    stack: ["HTML", "CSS", "JavaScript", "GSAP", "Lenis"], // tech stack chips
   },
   {
     t: "WEBSITE",
@@ -47,6 +80,8 @@ const P = [
     img3: "1440x1560.svg",
     s: "A placeholder case study where navigation is framed like a camera lens, evoking film stock.",
     cr: "Design, Dev",
+    url: "https://example.com", // "Visit site" button target (omit to hide the button)
+    stack: ["HTML", "CSS", "JavaScript", "GSAP", "Lenis"], // tech stack chips
   },
   {
     t: "WEBSITE",
@@ -56,6 +91,8 @@ const P = [
     img3: "1440x1560.svg",
     s: "A placeholder case study that highlights product features and a smooth subscription flow.",
     cr: "Design, Product, Dev",
+    url: "https://example.com", // "Visit site" button target (omit to hide the button)
+    stack: ["HTML", "CSS", "JavaScript", "GSAP", "Lenis"], // tech stack chips
   },
 ];
 const N = P.length,
@@ -234,6 +271,7 @@ function build() {
     },
   });
 
+  const SNAP_THRESHOLD = 0.6; // tweak: 0.5 = nearest, 0.7 = needs a longer scroll
   const tl = gsap.timeline({
     defaults: { ease: "none" },
     scrollTrigger: {
@@ -242,10 +280,25 @@ function build() {
       end: "bottom bottom",
       scrub: 0.5,
       snap: {
-        snapTo: 1 / (N - 1),
+        // Commit to the next slide only after scrolling past SNAP_THRESHOLD of the gap
+        // (0.5 = nearest slide, higher = slides advance later). Otherwise fall back.
+        snapTo: (v, self) => {
+          const p = v * (N - 1),
+            base = Math.floor(p),
+            frac = p - base;
+          const t =
+            self && self.direction < 0
+              ? frac < 1 - SNAP_THRESHOLD
+                ? base
+                : base + 1
+              : frac > SNAP_THRESHOLD
+                ? base + 1
+                : base;
+          return Math.min(N - 1, t) / (N - 1);
+        },
         duration: { min: 0.35, max: 0.9 },
         ease: "power3.inOut",
-        delay: 0.02,
+        delay: 0.12,
       },
       onUpdate: (self) => {
         const i = Math.round(self.progress * (N - 1));
@@ -455,6 +508,93 @@ function closePanel() {
   });
 }
 
+/* ---------- Case-study body: per-project Markdown ----------
+   Give any project a `body` string (Markdown subset):
+     ## Heading            -> left-hand label of a new row
+     - **Lead-in:** text   -> bullet (bold lead-in supported)
+     plain line            -> paragraph
+     inline: **bold**  *italic*  `code`  [text](https://link)
+   Projects without a `body` fall back to DEFAULT_BODY. */
+const DEFAULT_BODY = `
+## What I Owned & Built
+
+- **Discovery & Planning:** Ran stakeholder discovery, consolidated feedback into a single backlog, and wrote user stories to lock scope early.
+- **Architecture & Wireframes:** Organized upgrade data by aircraft model and category, creating functional wireframes that handed off cleanly to visual design.
+- **CMS & Development:** Built reusable Sitecore SXA templates and renderings, wired up frontend presentation and inquiry workflows, and authored launch content directly in the CMS.
+- **Launch & Hypercare:** Led pre-launch QA and cutover, then managed post-launch hypercare to resolve early friction and establish clean authoring patterns.
+
+## Key Outcomes
+
+- **End-to-End Ownership:** Took the initiative from initial stakeholder alignment through CMS build, content entry, and live hypercare.
+- **Scalable Publishing:** Structured modular Sitecore components so new aircraft upgrades and regional offerings can be added consistently.
+- **Clearer Conversion Paths:** Simplified how operators evaluate OEM upgrade value and submit tailored inquiry requests.
+`;
+const escHTML = (s) =>
+  s.replace(
+    /[&<>"]/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+  );
+const mdInline = (s) =>
+  escHTML(s) // escape first, so content can never inject HTML
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*(?!\s)(.+?)\*(?!\*)/g, "$1<em>$2</em>")
+    .replace(/`(.+?)`/g, "<code>$1</code>")
+    .replace(
+      /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
+      '<a href="$2" target="_blank" rel="noopener">$1</a>',
+    );
+function mdRows(src = "") {
+  const rows = [];
+  let row = null;
+  for (const raw of src.split(/\r?\n/)) {
+    const l = raw.trim();
+    if (!l) continue;
+    const h = l.match(/^#{1,3}\s+(.*)/);
+    if (h) {
+      row = { title: h[1], items: [] };
+      rows.push(row);
+      continue;
+    }
+    if (!row) {
+      row = { title: "", items: [] };
+      rows.push(row);
+    }
+    const b = l.match(/^[-*]\s+(.*)/);
+    row.items.push(b ? { li: b[1] } : { p: l });
+  }
+  return rows
+    .map((r) => {
+      let html = "",
+        list = [];
+      const flush = () => {
+        if (list.length) {
+          html += `<ul class="p-list">${list.join("")}</ul>`;
+          list = [];
+        }
+      };
+      r.items.forEach((it) =>
+        it.li !== undefined
+          ? list.push(`<li>${mdInline(it.li)}</li>`)
+          : (flush(), (html += `<p>${mdInline(it.p)}</p>`)),
+      );
+      flush();
+      return `<div class="row"><div class="lbl">${mdInline(r.title)}</div><div class="txt md">${html}</div></div>`;
+    })
+    .join("\n    ");
+}
+
+/* Only allow http(s) links for the "Visit site" button */
+const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? escHTML(u) : "");
+const stackRow = (st) =>
+  Array.isArray(st) && st.length
+    ? `<div class="row"><div class="lbl">Tech Stack</div><div class="txt sm"><ul class="p-stack">${st.map((t) => `<li>${escHTML(String(t))}</li>`).join("")}</ul></div></div>`
+    : "";
+const visitBtn = (u) =>
+  safeUrl(u)
+    ? `<a class="cta" href="${safeUrl(u)}" target="_blank" rel="noopener">Visit site
+    <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12 12 2M4 2h8v8"/></svg></a>`
+    : "";
+
 function caseHTML(p, i) {
   const mainImage = R + p.img;
   const supportImage1 = R + p.img2;
@@ -464,10 +604,11 @@ function caseHTML(p, i) {
     <div class="row"><div class="lbl">Summary</div><div class="txt">${p.s}</div></div>
     <div class="row"><div class="lbl">Category</div><div class="txt sm">${p.c}</div></div>
     <div class="row"><div class="lbl">Credits</div><div class="txt sm">${p.cr}</div></div>
+    ${stackRow(p.stack)}
+    ${mdRows(p.body || DEFAULT_BODY)}
   </div>
   <div class="p-shots"><div class="s"><img src="${supportImage1}" alt="" onerror="this.remove()"></div><div class="s"><img src="${supportImage2}" alt="" style="object-position:20% 50%" onerror="this.remove()"></div></div>
-  <div class="p-end"><a class="cta" href="#" onclick="return false">Visit site
-    <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12 12 2M4 2h8v8"/></svg></a>
+  <div class="p-end">${visitBtn(p.url)}
     <small>Scroll down to close</small></div>`;
 }
 
