@@ -9,7 +9,12 @@ const P = [
     img: "brandpulse1.jpg",
     s: "As buyers increasingly research aircraft and aviation services inside conversational AI tools rather than traditional search engines, marketing leadership lacked visibility into how multi-brand enterprise portfolio appeared in AI-generated answers. Manual spot-checking was inconsistent and too small a sample to measure true brand presence or competitive positioning across different models.",
     cr: "Project Lead, Developer & Data Analyst",
-    stack: ["HTML", "CSS", "JavaScript", "GSAP", "Lenis"],
+    stack: [
+      "Python",
+      "Multi-LLM APIs",
+      "AI Evaluation Agent",
+      "GitHub Copilot",
+    ],
     body: `
     ## What I Owned & Built
 
