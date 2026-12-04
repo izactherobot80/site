@@ -4,15 +4,26 @@ gsap.registerPlugin(ScrollTrigger);
 const R = "https://is.stanfield.work/img/";
 const P = [
   {
-    t: "SHAREOFVOICE",
+    t: "BrandPulse",
     c: "AI / Brand / Metrics",
-    img: "1440x1560.svg",
-    img2: "1440x1560.svg",
-    img3: "1440x1560.svg",
-    s: "A placeholder case study about a portfolio built on bold layouts and attentive, tactile motion.",
-    cr: "Design, Development",
-    url: "https://example.com", // "Visit site" button target (omit to hide the button)
-    stack: ["HTML", "CSS", "JavaScript", "GSAP", "Lenis"], // tech stack chips
+    img: "brandpulse1.jpg",
+    s: "As buyers increasingly research aircraft and aviation services inside conversational AI tools rather than traditional search engines, marketing leadership lacked visibility into how multi-brand enterprise portfolio appeared in AI-generated answers. Manual spot-checking was inconsistent and too small a sample to measure true brand presence or competitive positioning across different models.",
+    cr: "Project Lead, Developer & Data Analyst",
+    stack: ["HTML", "CSS", "JavaScript", "GSAP", "Lenis"],
+    body: `
+    ## What I Owned & Built
+
+- **Discovery & Metric Design:** Defined the core tracking framework—measuring brand mention rate, competitive share of voice, and response positioning across buyer-intent categories rather than relying on anecdotal prompts.
+- **Prompt Architecture:** Built a structured benchmark set of 200 prompts per brand to capture statistically meaningful visibility across multiple LLMs.
+- **Python Pipeline & Agent Development:** Built an automated Python system (accelerated with GitHub Copilot) to execute batch prompt runs across models, paired with an AI agent that parses unstructured responses, extracts brand and competitor mentions, and scores results.
+- **Data Analysis & Reporting:** Synthesized processed outputs into clear report-out metrics, giving stakeholders an actionable baseline of brand visibility by model and prompt category.
+
+## Key Outcomes
+
+- **Scale & Repeatability:** Automated execution and scoring across **200 prompts per brand**, turning hours of manual querying into a repeatable benchmark.
+- **Automated Qualitative Scoring:** Replaced manual response reading with a dedicated evaluation agent capable of consistently categorizing unstructured LLM outputs.
+- **Decision-Ready Intelligence:** Delivered executive-ready share-of-voice reporting to guide content strategy and digital visibility priorities.
+`,
   },
   {
     t: "UPGRADES",
@@ -457,7 +468,7 @@ function openPanel(html, crumbHTML) {
   panel.querySelectorAll(".p-shots img").forEach((im) =>
     gsap.fromTo(
       im,
-      { scale: 1.25 },
+      { scale: 1.05 },
       {
         scale: 1,
         ease: "none",
@@ -515,20 +526,7 @@ function closePanel() {
      plain line            -> paragraph
      inline: **bold**  *italic*  `code`  [text](https://link)
    Projects without a `body` fall back to DEFAULT_BODY. */
-const DEFAULT_BODY = `
-## What I Owned & Built
-
-- **Discovery & Planning:** Ran stakeholder discovery, consolidated feedback into a single backlog, and wrote user stories to lock scope early.
-- **Architecture & Wireframes:** Organized upgrade data by aircraft model and category, creating functional wireframes that handed off cleanly to visual design.
-- **CMS & Development:** Built reusable Sitecore SXA templates and renderings, wired up frontend presentation and inquiry workflows, and authored launch content directly in the CMS.
-- **Launch & Hypercare:** Led pre-launch QA and cutover, then managed post-launch hypercare to resolve early friction and establish clean authoring patterns.
-
-## Key Outcomes
-
-- **End-to-End Ownership:** Took the initiative from initial stakeholder alignment through CMS build, content entry, and live hypercare.
-- **Scalable Publishing:** Structured modular Sitecore components so new aircraft upgrades and regional offerings can be added consistently.
-- **Clearer Conversion Paths:** Simplified how operators evaluate OEM upgrade value and submit tailored inquiry requests.
-`;
+const DEFAULT_BODY = ` `;
 const escHTML = (s) =>
   s.replace(
     /[&<>"]/g,
@@ -595,10 +593,17 @@ const visitBtn = (u) =>
     <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12 12 2M4 2h8v8"/></svg></a>`
     : "";
 
+/* Optional supporting image tile; returns "" when the file name is missing/blank.
+   If an image fails to load, its tile (and the grid, if empty) is removed. */
+const shotTile = (file, pos) =>
+  file && String(file).trim()
+    ? `<div class="s"><img src="${escHTML(R + String(file).trim())}" alt=""${pos ? ` style="object-position:${pos}"` : ""} onerror="const w=this.closest('.p-shots');this.closest('.s').remove();if(!w.children.length)w.remove()"></div>`
+    : "";
+
 function caseHTML(p, i) {
   const mainImage = R + p.img;
-  const supportImage1 = R + p.img2;
-  const supportImage2 = R + p.img3;
+  // Supporting images are optional: a tile is only rendered when img2 / img3 is set
+  const shots = shotTile(p.img2) + shotTile(p.img3, "50% 0%");
   return `<div class="p-hero"><img src="${mainImage}" alt="" onerror="this.remove()"><h2>${p.t}</h2></div>
   <div class="p-body">
     <div class="row"><div class="lbl">Summary</div><div class="txt">${p.s}</div></div>
@@ -607,7 +612,7 @@ function caseHTML(p, i) {
     ${stackRow(p.stack)}
     ${mdRows(p.body || DEFAULT_BODY)}
   </div>
-  <div class="p-shots"><div class="s"><img src="${supportImage1}" alt="" onerror="this.remove()"></div><div class="s"><img src="${supportImage2}" alt="" style="object-position:20% 50%" onerror="this.remove()"></div></div>
+  ${shots ? `<div class="p-shots">${shots}</div>` : ""}
   <div class="p-end">${visitBtn(p.url)}
     <small>Scroll down to close</small></div>`;
 }
