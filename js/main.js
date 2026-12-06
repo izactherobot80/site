@@ -67,6 +67,31 @@ const P = [
     `,
   },
   {
+    t: "ASCEND",
+    c: "Digital Project Lead / Web",
+    img: "ascend1.jpg",
+    img2: "ascend2.jpg",
+    img3: "ascend3.jpg",
+    s: "To unveil a brand-new, not-yet-built aircraft at a major European aviation industry event, the team needed both a pre-reveal teaser site and a high-impact product page—built from scratch in one month with minimal finalized content. The page had to debut refreshed brand styling and feel genuinely innovative while translating agency Figma comps into a compliant, consistent enterprise web experience.",
+    cr: "Web Project Lead, Front-end Developer, Sitecore Developer & Content Migration",
+    url: "https://cessna.txtav.com/citation/ascend",
+    stack: ["Sitecore", "HTML", "CSS", "JS", "Marketo", "GA4", "GTM", ".NET"],
+    body: `
+    ## What I Owned & Built
+
+    - **Agency & Stakeholder Alignment:** Coordinated across an external creative agency, internal marketing teams, and aircraft product experts to gather, structure, and approve sparse pre-launch content on a rapid cadence.
+    - **Design Review & Adaptation:** Translated agency Figma designs into production code, adapting layouts as needed to uphold brand consistency, visual hierarchy, and corporate compliance standards.
+    - **Interactive Feature & CMS Build:** Engineered a custom interactive experience allowing visitors to explore cabin interior and avionics features by clicking through key value propositions, alongside Sitecore templates, teaser pages, and enterprise lead-capture forms.
+    - **Event-Driven Launch & Hypercare:** Delivered both the teaser site and full product reveal page on schedule for the European trade show debut, managing QA, cutover, and post-launch support.
+
+    ## Key Outcomes
+
+    - **Award-Winning Execution:** Won an **American Marketing Association (AMA) award** alongside the marketing team for the product launch campaign and web experience.
+    - **1-Month Dual-Site Delivery:** Shipped both a lead-generating teaser experience and a custom interactive product page in four weeks despite minimal upfront content.
+    - **Elevated Product Storytelling:** Replaced static spec sheets with a click-through interior and avionics showcase that reinforced brand innovation.
+    `,
+  },
+  {
     t: "WEBSITE",
     c: "Web / Editorial",
     img: "1440x1560.svg",
