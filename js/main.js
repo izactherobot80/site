@@ -1,5 +1,18 @@
 gsap.registerPlugin(ScrollTrigger);
 
+// Always start at the top on load, reload and back/forward navigation
+ScrollTrigger.clearScrollMemory("manual"); // sets history.scrollRestoration = "manual" and clears ScrollTrigger's saved position
+window.scrollTo(0, 0);
+
+// Also covers the browser's back/forward cache, which skips a normal reload
+addEventListener("pageshow", (e) => {
+  if (e.persisted) {
+    window.scrollTo(0, 0);
+    lenis.scrollTo(0, { immediate: true, force: true });
+    ScrollTrigger.refresh();
+  }
+});
+
 /* ---------- Data (placeholder copy + images from the reference site) ---------- */
 const R = "https://is.stanfield.work/img/";
 const P = [
@@ -92,37 +105,30 @@ const P = [
     `,
   },
   {
-    t: "WEBSITE",
-    c: "Web / Editorial",
-    img: "1440x1560.svg",
-    img2: "1440x1560.svg",
-    img3: "1440x1560.svg",
-    s: "A placeholder case study for a clean, confident showcase of video work with minimal navigation.",
-    cr: "Art Direction, Dev",
-    url: "https://example.com", // "Visit site" button target (omit to hide the button)
-    stack: ["HTML", "CSS", "JavaScript", "GSAP", "Lenis"], // tech stack chips
-  },
-  {
-    t: "WEBSITE",
-    c: "Web / 3D",
-    img: "1440x1560.svg",
-    img2: "1440x1560.svg",
-    img3: "1440x1560.svg",
-    s: "A placeholder case study for an agency redesign driven by custom assets and playful 3D shapes.",
-    cr: "Design, 3D, Dev",
-    url: "https://example.com", // "Visit site" button target (omit to hide the button)
-    stack: ["HTML", "CSS", "JavaScript", "GSAP", "Lenis"], // tech stack chips
-  },
-  {
-    t: "WEBSITE",
-    c: "Photo / Film",
-    img: "1440x1560.svg",
-    img2: "1440x1560.svg",
-    img3: "1440x1560.svg",
-    s: "A placeholder case study where navigation is framed like a camera lens, evoking film stock.",
-    cr: "Design, Dev",
-    url: "https://example.com", // "Visit site" button target (omit to hide the button)
-    stack: ["HTML", "CSS", "JavaScript", "GSAP", "Lenis"], // tech stack chips
+    t: "TRU",
+    c: "Digital Project Lead / Web",
+    img: "tru1.jpg",
+    img2: "tru2.jpg",
+    img3: "tru3.jpg",
+    s: "Following a corporate rebrand, TRU Simulation was running on a legacy version of Drupal that had reached end-of-support—creating short deadline to migrate the entire site onto Sitecore. Alongside the platform move and visual brand alignment, critical product information lived only in offline sales brochures and needed to be re-architected into discoverable web pages.",
+    cr: "Web Project Lead, Front-end Developer, Sitecore Developer & Content Migration",
+    url: "https://trusimulation.com",
+    stack: ["Sitecore", "HTML", "CSS", "JS", "Marketo", "GA4", "GTM", ".NET"],
+    body: `
+    ## What I Owned & Built
+
+    - **Sales & Marketing Alignment:** Partnered with sales and marketing stakeholders to prioritize product lines, align messaging with the new brand identity, and keep a 4-month migration schedule on track.
+    - **Sitecore & Frontend Engineering:** Built Sitecore templates and modular components alongside responsive frontend interfaces using .NET, React, HTML, CSS, and JavaScript.
+    - **Marketing Tech & Compliance Integration:** Wired up Marketo lead capture, OneTrust consent management, and GA4/GTM analytics tracking for full post-launch visibility.
+    - **Brochure-to-Web Content Transformation:** Deconstructed **five core product brochures** and rebuilt their technical specifications and value propositions into structured, web-native pages.
+    - **Launch & Hypercare:** Managed pre-launch QA, legacy Drupal cutover, and post-launch hypercare to ensure a smooth transition with zero downtime.
+
+    ## Key Outcomes
+
+    - **4-Month End-of-Support Cutover:** Migrated off an unsupported Drupal instance onto enterprise Sitecore on schedule, eliminating platform security and maintenance risk.
+    - **Unified Rebranded Presence:** Brought the public web experience into full alignment with TRU Simulation’s active brand identity.
+    - **Unlocked Offline Sales Content:** Transformed five dense product brochures into structured, searchable web pages integrated with Marketo lead generation and GA4 tracking.
+    `,
   },
   {
     t: "WEBSITE",
