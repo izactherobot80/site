@@ -1,7 +1,7 @@
 gsap.registerPlugin(ScrollTrigger);
 
 // Always start at the top on load, reload and back/forward navigation
-ScrollTrigger.clearScrollMemory("manual"); // sets history.scrollRestoration = "manual" and clears ScrollTrigger's saved position
+ScrollTrigger.clearScrollMemory("manual");
 window.scrollTo(0, 0);
 
 // Also covers the browser's back/forward cache, which skips a normal reload
@@ -13,7 +13,6 @@ addEventListener("pageshow", (e) => {
   }
 });
 
-/* ---------- Data (placeholder copy + images from the reference site) ---------- */
 const R = "https://is.stanfield.work/img/";
 const P = [
   {
