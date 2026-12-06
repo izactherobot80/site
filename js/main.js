@@ -69,8 +69,8 @@ const P = [
   {
     t: "ASCEND",
     c: "Digital Project Lead / Web",
-    img: "ascend1.jpg",
-    img2: "ascend2.jpg",
+    img: "ascend2.jpg",
+    img2: "ascend1.jpg",
     img3: "ascend3.jpg",
     s: "To unveil a brand-new, not-yet-built aircraft at a major European aviation industry event, the team needed both a pre-reveal teaser site and a high-impact product page—built from scratch in one month with minimal finalized content. The page had to debut refreshed brand styling and feel genuinely innovative while translating agency Figma comps into a compliant, consistent enterprise web experience.",
     cr: "Web Project Lead, Front-end Developer, Sitecore Developer & Content Migration",
