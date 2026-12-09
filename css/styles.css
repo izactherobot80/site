@@ -169,6 +169,7 @@ header > * {
   height: 116%;
   object-fit: cover;
   will-change: transform;
+  opacity: 0.25;
 }
 .media::after {
   content: "";
@@ -366,7 +367,7 @@ header > * {
   height: 100%;
   object-fit: cover;
   object-position: 100% 50%;
-  opacity: 0.925;
+  opacity: 0.5;
 }
 .h-media::after {
   content: "";
