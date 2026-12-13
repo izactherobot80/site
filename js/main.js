@@ -694,12 +694,21 @@ stage.addEventListener("click", (e) => {
 $("#infoBtn").addEventListener("click", () =>
   openPanel(
     `<div class="p-hero" style="height:70vh"><h2>Info</h2></div>
-   <div class="p-body">
-    <div class="row"><div class="lbl">About</div><div class="txt">An independent studio crafting original web experiences through motion, creative layouts and minimalism.</div></div>
-    <div class="row"><div class="lbl">Services</div><div class="txt sm">Art direction · Interaction design · Creative development</div></div>
-    <div class="row"><div class="lbl">Contact</div><div class="txt sm">hello@studio.example</div></div>
-   </div>
-   <div class="p-end"><small>Scroll down to close</small></div>`,
+<div class="p-body">
+  <div class="row"><div class="lbl">About</div><div class="txt">I combine digital strategy, end-to-end project leadership, and interactive design with hands-on frontend, CMS, and backend development to take web experiences from initial concept and wireframes through launch and analytics. Backed by over a decade of creative and technical work—from enterprise CMS builds and marketing automation to patent-awarded UI design—I help teams turn complex ideas and data into clear, high-performing digital products.</div></div>
+  <div class="row"><div class="lbl">Services</div><div class="txt sm">Digital Strategy · Interaction design · Creative development</div></div>
+  <div class="row"><div class="lbl">Abilities</div><div class="txt sm">HTML · CSS · JavaScript · React · Node · C# · PHP · Photoshop · Illustrator · InDesign · Premiere · After Effects · Sitecore · WordPress · SQL · Marketing Automation &amp; Analytics</div></div>
+  <div class="row"><div class="lbl">Certs</div><div class="txt sm">Certified Sitecore Developer · MA Interactive Design</div></div>
+  <div class="row"><div class="lbl">Patents</div><div class="txt sm">
+    User interface for an aircraft (Patent #10,042,456)<br>
+    Adjustable synthetic vision (Patent #9,950,807)<br>
+    Adjustable synthetic vision (Patent #9,428,056)<br>
+    Awareness enhancing display for aircraft (Patent #9,672,745)<br>
+    Warning display for a touch screen panel in aircraft (Patent #D768,557)
+  </div></div>
+  <div class="row"><div class="lbl">Contact</div><div class="txt sm">is.stanfield80@gmail.com</div></div>
+</div>
+<div class="p-end"><small>Scroll down to close</small></div>`,
     `<a href="#" data-close>index</a><span>/</span><span>Info</span>`,
   ),
 );
