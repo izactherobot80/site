@@ -130,15 +130,39 @@ const P = [
     `,
   },
   {
-    t: "WEBSITE",
-    c: "Product / Web",
-    img: "1440x1560.svg",
-    img2: "1440x1560.svg",
-    img3: "1440x1560.svg",
-    s: "A placeholder case study that highlights product features and a smooth subscription flow.",
-    cr: "Design, Product, Dev",
-    url: "https://example.com", // "Visit site" button target (omit to hide the button)
-    stack: ["HTML", "CSS", "JavaScript", "GSAP", "Lenis"], // tech stack chips
+    t: "MCCAULEY",
+    c: "Digital Project Lead / Web",
+    img: "mccauley1.jpg",
+    img2: "mccauley2.jpg",
+    img3: "mccauley3.jpg",
+    s: "McCauley needed a structured web presence and product search tool capable of handling complex propeller specifications and pricing data—such as distinguishing between Constant Speed and Fixed Pitch logic, aircraft models, OEMs, engine types, part numbers, and notes—originating from raw product spreadsheets. Delivering a smooth user experience required aligning the client, a design agency, and a backend .NET development team around clear architecture and search rules.",
+    cr: "Web Project Lead, Front-end Developer, Sitecore Developer & Content Migration",
+    url: "https://mccauley.txtav.com",
+    stack: [
+      "Sitecore",
+      "HTML",
+      "CSS",
+      "JS",
+      "Marketo",
+      "GA4",
+      "GTM",
+      "SQL",
+      ".NET",
+    ],
+    body: `
+    ## What I Owned & Built
+
+    - **Discovery & Site Map:** Partnered with the client to establish a clear site map covering product search, results, products, support, company, media, and contact workflows to guide layout and tool design.
+    - **Search Tool Logic & Data Mapping:** Untangled complex spreadsheet product data into structured search rules and flowcharts—mapping filter dependencies and distinct lookup paths for Constant Speed and Fixed Pitch propellers, details, and pricing.
+    - **Responsive Frontend Development:** Collaborated with a design agency on the comp and coded a responsive frontend using HTML, CSS, and JavaScript.
+    - **CMS & Vendor Coordination:** Worked alongside a backend .NET vendor to implement the search functionality and supporting components within Sitecore.
+
+    ## Key Outcomes
+
+    - **Structured Complex Product Data:** Turned dense spreadsheet data and multi-branch search logic into a clear blueprint for dynamic product filtering and results.
+    - **Unified Multi-Team Execution:** Bridged client requirements, agency visual direction, frontend code, and backend .NET/Sitecore development into a cohesive build.
+    - **Task-Focused Navigation & Search:** Organized content and search paths so visitors could move smoothly from high-level exploration to specific propeller configurations and support resources.
+    `,
   },
 ];
 const N = P.length,
