@@ -11,7 +11,7 @@
   const CFG = {
     prompt: "C:\\PORTFOLIO>",
     cursor: "█", // swap for '_' for a classic underscore cursor
-    resumeUrl: "resume.pdf",
+    resumeUrl: "isaac-stanfield-resume.pdf",
     listing: [
       ["ABOUT", "TXT", 512],
       ["PROJECTS", "TXT", 1024],
